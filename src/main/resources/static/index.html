@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Day</title>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <link rel="stylesheet" href="styles.css">
+    </head>
+    <body>
+        <h1>Welcome to the Day Finder !!</h1>
+        <div class="center-block">
+            <input type="number" id="day" placeholder="Enter Date (eg. 25)"/>
+            <br/><br/>
+            <input type="number" id="month" placeholder="Enter Month Number(eg. 2)"/>
+            <br/><br/>
+            <input type="number" id="year" placeholder="Enter year(eg. 2004)"/>
+            <br/><br/>
+            <button onclick="findDay()">Submit</button>
+        </div>
+
+        <div id="result" class="center-block"></div>
+        <script>
+        async function findDay() {
+            // 1. Get the values
+            const d = document.getElementById("day").value;
+            const m = document.getElementById("month").value;
+            const y = document.getElementById("year").value;
+
+            // 2. SAFETY CHECK: Stop if any field is empty
+            if (!d || !m || !y) {
+                alert("Please enter a valid Day, Month, and Year!");
+                return;
+            }
+
+            // 3. Log what we are sending (Check your browser Console F12 to see this)
+            console.log(`Sending request: day=${d}, month=${m}, year=${y}`);
+
+            // 4. Send the request (Make sure port is 9090)
+            try {
+                const response = await fetch(`http://localhost:9090/find-day?day=${d}&month=${m}&year=${y}`);
+                
+                if (!response.ok) {
+                    // This prints the error if Java complains again
+                    const errText = await response.text();
+                    document.getElementById("result").innerText = "Error: " + response.status;
+                    console.error("Server Error:", errText);
+                    return;
+                }
+
+                const text = await response.text();
+                document.getElementById("result").innerText = text;
+
+            } catch (error) {
+                document.getElementById("result").innerText = "Connection Failed!";
+                console.error(error);
+            }
+        }
+    </script>
+    </body>
+</html>

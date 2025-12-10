@@ -1,0 +1,12 @@
+.center-block{
+    border: 2px solid black;
+    padding: 5px;
+    margin: 10px auto;
+    width: 489px;
+    height: 249px;
+    background-color: rgb(93, 134, 93);    
+    text-align:center;
+}
+h1{
+    font-family:Georgia;
+}
